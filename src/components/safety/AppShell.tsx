@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
   LayoutDashboard,
@@ -22,7 +22,7 @@ const nav = [
   { to: "/community", label: "Community", icon: Megaphone },
 ] as const;
 
-export function AppShell() {
+export function AppShell({ children }: { children: React.ReactNode }) {
   const loc = useLocation();
   return (
     <div className="relative min-h-screen bg-background text-foreground">
@@ -98,9 +98,7 @@ export function AppShell() {
         </button>
       </header>
 
-      <main className="lg:pl-64 pb-28 lg:pb-12">
-        <Outlet />
-      </main>
+      <main className="lg:pl-64 pb-28 lg:pb-12">{children}</main>
 
       {/* Mobile bottom nav */}
       <nav className="lg:hidden fixed bottom-4 left-4 right-4 z-50 glass-dark rounded-3xl px-3 py-2 flex items-center justify-between text-white">
