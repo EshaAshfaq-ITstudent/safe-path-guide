@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TrendsRouteImport } from './routes/trends'
+import { Route as PredictRouteImport } from './routes/predict'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as FactorsRouteImport } from './routes/factors'
 import { Route as IndexRouteImport } from './routes/index'
@@ -17,6 +18,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const TrendsRoute = TrendsRouteImport.update({
   id: '/trends',
   path: '/trends',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PredictRoute = PredictRouteImport.update({
+  id: '/predict',
+  path: '/predict',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
+  '/predict': typeof PredictRoute
   '/trends': typeof TrendsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
+  '/predict': typeof PredictRoute
   '/trends': typeof TrendsRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
+  '/predict': typeof PredictRoute
   '/trends': typeof TrendsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/factors' | '/map' | '/trends'
+  fullPaths: '/' | '/factors' | '/map' | '/predict' | '/trends'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/factors' | '/map' | '/trends'
-  id: '__root__' | '/' | '/factors' | '/map' | '/trends'
+  to: '/' | '/factors' | '/map' | '/predict' | '/trends'
+  id: '__root__' | '/' | '/factors' | '/map' | '/predict' | '/trends'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FactorsRoute: typeof FactorsRoute
   MapRoute: typeof MapRoute
+  PredictRoute: typeof PredictRoute
   TrendsRoute: typeof TrendsRoute
 }
 
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/trends'
       fullPath: '/trends'
       preLoaderRoute: typeof TrendsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/predict': {
+      id: '/predict'
+      path: '/predict'
+      fullPath: '/predict'
+      preLoaderRoute: typeof PredictRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FactorsRoute: FactorsRoute,
   MapRoute: MapRoute,
+  PredictRoute: PredictRoute,
   TrendsRoute: TrendsRoute,
 }
 export const routeTree = rootRouteImport
