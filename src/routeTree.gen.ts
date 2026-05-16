@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TrendsRouteImport } from './routes/trends'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as FactorsRouteImport } from './routes/factors'
 import { Route as IndexRouteImport } from './routes/index'
 
 const TrendsRoute = TrendsRouteImport.update({
@@ -23,6 +24,11 @@ const MapRoute = MapRouteImport.update({
   path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FactorsRoute = FactorsRouteImport.update({
+  id: '/factors',
+  path: '/factors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -31,30 +37,34 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
   '/trends': typeof TrendsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
   '/trends': typeof TrendsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
   '/trends': typeof TrendsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/map' | '/trends'
+  fullPaths: '/' | '/factors' | '/map' | '/trends'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/map' | '/trends'
-  id: '__root__' | '/' | '/map' | '/trends'
+  to: '/' | '/factors' | '/map' | '/trends'
+  id: '__root__' | '/' | '/factors' | '/map' | '/trends'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FactorsRoute: typeof FactorsRoute
   MapRoute: typeof MapRoute
   TrendsRoute: typeof TrendsRoute
 }
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/factors': {
+      id: '/factors'
+      path: '/factors'
+      fullPath: '/factors'
+      preLoaderRoute: typeof FactorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FactorsRoute: FactorsRoute,
   MapRoute: MapRoute,
   TrendsRoute: TrendsRoute,
 }
