@@ -14,6 +14,7 @@ import { Route as RoutesRouteImport } from './routes/routes'
 import { Route as PredictRouteImport } from './routes/predict'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as FactorsRouteImport } from './routes/factors'
+import { Route as CommunityRouteImport } from './routes/community'
 import { Route as IndexRouteImport } from './routes/index'
 
 const TrendsRoute = TrendsRouteImport.update({
@@ -41,6 +42,11 @@ const FactorsRoute = FactorsRouteImport.update({
   path: '/factors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -49,6 +55,7 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/community': typeof CommunityRoute
   '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
   '/predict': typeof PredictRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/community': typeof CommunityRoute
   '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
   '/predict': typeof PredictRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/community': typeof CommunityRoute
   '/factors': typeof FactorsRoute
   '/map': typeof MapRoute
   '/predict': typeof PredictRoute
@@ -74,12 +83,27 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/factors' | '/map' | '/predict' | '/routes' | '/trends'
+  fullPaths:
+    | '/'
+    | '/community'
+    | '/factors'
+    | '/map'
+    | '/predict'
+    | '/routes'
+    | '/trends'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/factors' | '/map' | '/predict' | '/routes' | '/trends'
+  to:
+    | '/'
+    | '/community'
+    | '/factors'
+    | '/map'
+    | '/predict'
+    | '/routes'
+    | '/trends'
   id:
     | '__root__'
     | '/'
+    | '/community'
     | '/factors'
     | '/map'
     | '/predict'
@@ -89,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CommunityRoute: typeof CommunityRoute
   FactorsRoute: typeof FactorsRoute
   MapRoute: typeof MapRoute
   PredictRoute: typeof PredictRoute
@@ -133,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FactorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -145,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CommunityRoute: CommunityRoute,
   FactorsRoute: FactorsRoute,
   MapRoute: MapRoute,
   PredictRoute: PredictRoute,
