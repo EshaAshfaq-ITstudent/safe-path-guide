@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { hotspots } from "@/lib/mock-data";
+import { hotspots, reportMarkers } from "@/lib/mock-data";
 
 const levelColor: Record<string, string> = {
   low: "#34d399",
@@ -7,7 +7,7 @@ const levelColor: Record<string, string> = {
   high: "#fb7185",
 };
 
-export function HotspotMap({ height = 520 }: { height?: number }) {
+export function HotspotMap({ height = 520, showReports = true }: { height?: number; showReports?: boolean }) {
   const [Map, setMap] = useState<null | typeof import("react-leaflet")>(null);
   const [L, setL] = useState<typeof import("leaflet") | null>(null);
 
@@ -60,6 +60,26 @@ export function HotspotMap({ height = 520 }: { height?: number }) {
             }}
           >
             <Tooltip>{h.name} — {h.level}</Tooltip>
+          </CircleMarker>
+        ))}
+        {showReports && reportMarkers.map((r) => (
+          <CircleMarker
+            key={r.id}
+            center={[r.lat, r.lng]}
+            radius={8}
+            pathOptions={{
+              color: "#ef4444",
+              fillColor: "#ef4444",
+              fillOpacity: 0.85,
+              weight: 3,
+              dashArray: "2 3",
+            }}
+          >
+            <Tooltip>
+              <strong>Community report</strong> · {r.name}
+              <br />
+              {r.note} · {r.minutesAgo < 60 ? `${r.minutesAgo} min ago` : `${Math.round(r.minutesAgo / 60)} hr ago`}
+            </Tooltip>
           </CircleMarker>
         ))}
       </MapContainer>

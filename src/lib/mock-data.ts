@@ -125,3 +125,90 @@ export const communityReports = [
   { id: 3, area: "Clifton Beach View", time: "2 hr ago", note: "Felt safe — heavy patrol presence.", level: "low" as const },
   { id: 4, area: "Liaquatabad Underpass", time: "4 hr ago", note: "Catcalling incident reported.", level: "high" as const },
 ];
+
+// Searchable Karachi area catalogue for autocomplete
+export const karachiAreas: { name: string; lat: number; lng: number }[] = [
+  { name: "Gulberg", lat: 24.9213, lng: 67.0625 },
+  { name: "Saddar", lat: 24.8587, lng: 67.0276 },
+  { name: "DHA Phase 6", lat: 24.8005, lng: 67.0473 },
+  { name: "Liaquatabad", lat: 24.9095, lng: 67.0420 },
+  { name: "Clifton", lat: 24.8138, lng: 67.0300 },
+  { name: "Gulshan-e-Iqbal", lat: 24.9210, lng: 67.0902 },
+  { name: "North Nazimabad", lat: 24.9344, lng: 67.0359 },
+  { name: "Korangi", lat: 24.8401, lng: 67.1295 },
+  { name: "Malir", lat: 24.8950, lng: 67.2070 },
+  { name: "Orangi Town", lat: 24.9474, lng: 66.9853 },
+  { name: "Baldia Town", lat: 24.9482, lng: 66.9476 },
+  { name: "Kemari", lat: 24.8378, lng: 66.9892 },
+  { name: "Sohrab Goth", lat: 24.9495, lng: 67.0928 },
+  { name: "SITE Area", lat: 24.8773, lng: 66.9890 },
+  { name: "Tariq Road", lat: 24.8736, lng: 67.0670 },
+  { name: "Nazimabad", lat: 24.9112, lng: 67.0356 },
+  { name: "PECHS", lat: 24.8654, lng: 67.0680 },
+  { name: "Hill Park", lat: 24.8718, lng: 67.0492 },
+  { name: "M.A. Jinnah Road", lat: 24.8650, lng: 67.0237 },
+  { name: "Shahrah-e-Faisal", lat: 24.8730, lng: 67.0640 },
+];
+
+// Step-by-step directions per candidate route id (A/B/C in /routes)
+export const routeSteps: Record<string, { step: string; note?: string }[]> = {
+  A: [
+    { step: "Start at Gulberg Chowrangi", note: "Lit · busy footfall" },
+    { step: "Take Khayaban-e-Ittehad north" },
+    { step: "Continue past Liaquatabad Police Station", note: "Patrol within 400m" },
+    { step: "Merge onto M.A. Jinnah Road" },
+    { step: "Arrive at Saddar" },
+  ],
+  B: [
+    { step: "Start at Gulberg Chowrangi" },
+    { step: "Turn onto Commercial Avenue", note: "Mixed lighting" },
+    { step: "Cross Tariq Road junction" },
+    { step: "Continue via Shahrah-e-Faisal service road" },
+    { step: "Arrive at Saddar" },
+  ],
+  C: [
+    { step: "Start at Gulberg Chowrangi" },
+    { step: "Cut through Service Lane", note: "Poorly lit · quiet stretch" },
+    { step: "Pass under Liaquatabad Underpass", note: "Recent unsafe reports" },
+    { step: "Connect to M.A. Jinnah Road" },
+    { step: "Arrive at Saddar" },
+  ],
+};
+
+// Safety reasoning bullets per route
+export const routeSafetyReasons: Record<string, string[]> = {
+  A: [
+    "92% of the route is under continuous street lighting",
+    "Two active patrol units within 600m of the path",
+    "Passes three public landmarks — never empty",
+    "No incident reports in the last 96 hours",
+  ],
+  B: [
+    "Partial lighting between commercial blocks",
+    "Moderate footfall throughout the evening",
+    "One reported incident in the last 7 days",
+  ],
+  C: [
+    "Multiple dark stretches with no nearby patrol",
+    "Avoids busy roads — low pedestrian footfall",
+    "Three recent community reports along the path",
+  ],
+};
+
+// Live community markers (shown as red pulses on the map)
+export const reportMarkers: { id: number; name: string; lat: number; lng: number; note: string; minutesAgo: number }[] = [
+  { id: 101, name: "Saddar Market", lat: 24.8587, lng: 67.0276, note: "Group following women shoppers", minutesAgo: 12 },
+  { id: 102, name: "Liaquatabad Underpass", lat: 24.9095, lng: 67.0420, note: "Catcalling incident", minutesAgo: 240 },
+  { id: 103, name: "Gulshan Block 6", lat: 24.9210, lng: 67.0902, note: "Street lights out", minutesAgo: 38 },
+];
+
+// Area-of-day timeline used by AreaTimeline component
+export const areaTimelines: Record<string, { period: string; level: "low" | "mid" | "high"; note: string }[]> = {
+  default: [
+    { period: "6 – 11 AM", level: "low", note: "Calmest window — high footfall, shops opening" },
+    { period: "11 AM – 4 PM", level: "low", note: "Steady traffic, markets active" },
+    { period: "4 – 8 PM", level: "mid", note: "Rush hour — risk creeps up near transit hubs" },
+    { period: "8 PM – 12 AM", level: "high", note: "Risk spikes 3× after 9 PM under poor lighting" },
+    { period: "12 – 6 AM", level: "high", note: "Highest reported incidents; avoid solo travel" },
+  ],
+};

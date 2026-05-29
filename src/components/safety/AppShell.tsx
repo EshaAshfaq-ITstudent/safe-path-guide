@@ -1,5 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { useState } from "react";
+import { SosPanel } from "./SosPanel";
 import {
   LayoutDashboard,
   LineChart,
@@ -24,6 +26,7 @@ const nav = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const loc = useLocation();
+  const [sos, setSos] = useState(false);
   return (
     <div className="relative min-h-screen bg-background text-foreground">
       {/* Ambient aurora background */}
@@ -100,6 +103,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <main className="lg:pl-64 pb-28 lg:pb-12">{children}</main>
 
+      {/* Floating desktop SOS button */}
+      <button
+        onClick={() => setSos(true)}
+        className="hidden lg:flex fixed bottom-6 right-6 z-50 items-center gap-2 px-5 h-14 rounded-full bg-destructive text-destructive-foreground shadow-2xl shadow-destructive/40 hover:scale-[1.03] transition-transform font-display font-bold tracking-tight"
+        aria-label="Open emergency panel"
+      >
+        <span className="relative size-2.5 rounded-full bg-white text-white animate-ping-soft" />
+        SOS
+      </button>
+
       {/* Mobile bottom nav */}
       <nav className="lg:hidden fixed bottom-4 left-4 right-4 z-50 glass-dark rounded-3xl px-3 py-2 flex items-center justify-between text-white">
         {nav.slice(0, 4).map(({ to, label, icon: Icon }) => {
@@ -124,14 +137,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           );
         })}
-        <Link
-          to="/community"
+        <button
+          onClick={() => setSos(true)}
           className="relative -translate-y-3 size-14 grid place-items-center rounded-full bg-destructive text-destructive-foreground shadow-2xl shadow-destructive/40 ring-4 ring-background"
-          aria-label="Emergency / Report"
+          aria-label="Emergency"
         >
-          <span className="font-display font-black text-xs tracking-tight">SOS</span>
-        </Link>
+          <span className="absolute inset-0 rounded-full bg-destructive/60 animate-ping" />
+          <span className="relative font-display font-black text-xs tracking-tight">SOS</span>
+        </button>
       </nav>
+
+      <SosPanel open={sos} onClose={() => setSos(false)} />
     </div>
   );
 }

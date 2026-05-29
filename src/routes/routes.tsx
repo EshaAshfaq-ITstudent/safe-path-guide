@@ -3,8 +3,12 @@ import { AppShell } from "@/components/safety/AppShell";
 import { Hero } from "@/components/safety/Hero";
 import { Card, CardHeader } from "@/components/safety/Card";
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Clock, ShieldCheck, Lightbulb, Users, ArrowRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Clock, ShieldCheck, Lightbulb, Users, ArrowRight, Flag, CircleDot } from "lucide-react";
+import { AreaAutocomplete } from "@/components/safety/AreaAutocomplete";
+import { VoiceActions } from "@/components/safety/VoiceActions";
+import { RouteCompass } from "@/components/safety/Illustrations";
+import { routeSteps, routeSafetyReasons } from "@/lib/mock-data";
 
 const ROUTES = [
   {
@@ -42,6 +46,10 @@ const ROUTES = [
 export const Route = createFileRoute("/routes")({
   component: () => {
     const [pick, setPick] = useState("A");
+    const [from, setFrom] = useState("Gulberg");
+    const [to, setTo] = useState("Saddar");
+    const reasons = routeSafetyReasons[pick] ?? [];
+    const steps = routeSteps[pick] ?? [];
     return (
       <AppShell>
         <Hero
@@ -51,10 +59,13 @@ export const Route = createFileRoute("/routes")({
         />
         <section className="px-6 lg:px-12 -mt-16 relative z-10 grid lg:grid-cols-5 gap-6">
           <Card className="lg:col-span-3">
-            <CardHeader title="From" subtitle="Drag, type, or pick on the map" right={<span className="text-xs text-muted-foreground">Live model</span>} />
-            <div className="grid sm:grid-cols-2 gap-3 mb-6">
-              <input className={inputCls} defaultValue="DHA Phase 6, Karachi" />
-              <input className={inputCls} defaultValue="Saddar, Karachi" />
+            <CardHeader title="Plan a route" subtitle="Start typing — we'll snap to known Karachi areas" right={<span className="text-xs text-muted-foreground">Live model</span>} />
+            <div className="grid sm:grid-cols-2 gap-3 mb-5">
+              <AreaAutocomplete value={from} onChange={setFrom} label="From" icon={<CircleDot className="size-4" />} />
+              <AreaAutocomplete value={to} onChange={setTo} label="To" icon={<Flag className="size-4" />} />
+            </div>
+            <div className="mb-4">
+              <VoiceActions onAction={(k) => k === "route" && setPick("A")} />
             </div>
             <div className="space-y-3">
               {ROUTES.map((r) => {
@@ -98,12 +109,37 @@ export const Route = createFileRoute("/routes")({
                       </div>
                     </div>
                     {selected && (
-                      <motion.div
-                        layoutId="route-bar"
-                        className="mt-4 h-1.5 rounded-full overflow-hidden bg-foreground/10"
-                      >
-                        <div className="h-full rounded-full" style={{ width: `${r.score}%`, background: r.color }} />
-                      </motion.div>
+                      <>
+                        <motion.div
+                          layoutId="route-bar"
+                          className="mt-4 h-1.5 rounded-full overflow-hidden bg-foreground/10"
+                        >
+                          <div className="h-full rounded-full" style={{ width: `${r.score}%`, background: r.color }} />
+                        </motion.div>
+                        <AnimatePresence mode="wait">
+                          <motion.ol
+                            key={r.id}
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0 }}
+                            className="mt-5 relative pl-5 space-y-2.5"
+                          >
+                            <span className="absolute left-1.5 top-2 bottom-2 w-px bg-foreground/10" />
+                            {steps.map((s, i) => (
+                              <li key={i} className="relative">
+                                <span
+                                  className="absolute -left-[18px] top-1.5 size-2.5 rounded-full ring-4 ring-background"
+                                  style={{ background: r.color }}
+                                />
+                                <p className="text-sm font-medium">{s.step}</p>
+                                {s.note && (
+                                  <p className="text-[11px] text-muted-foreground mt-0.5">{s.note}</p>
+                                )}
+                              </li>
+                            ))}
+                          </motion.ol>
+                        </AnimatePresence>
+                      </>
                     )}
                   </button>
                 );
@@ -112,7 +148,30 @@ export const Route = createFileRoute("/routes")({
           </Card>
 
           <Card className="lg:col-span-2">
-            <CardHeader title="Why this is safer" subtitle="What the model is weighing" />
+            <CardHeader
+              title="Why this route"
+              subtitle="What the model is weighing"
+              right={<RouteCompass className="size-12 -mt-2 -mr-2" />}
+            />
+            <AnimatePresence mode="wait">
+              <motion.ul
+                key={pick}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="space-y-2.5 mb-5"
+              >
+                {reasons.map((r, i) => (
+                  <li key={i} className="flex items-start gap-2 text-sm">
+                    <span className="mt-1.5 size-1.5 rounded-full bg-primary shrink-0" />
+                    <span className="text-muted-foreground leading-relaxed">{r}</span>
+                  </li>
+                ))}
+              </motion.ul>
+            </AnimatePresence>
+
+            <div className="border-t border-foreground/10 pt-4 mt-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-3">Signals on this path</p>
             <ul className="space-y-4">
               <Insight icon={<Lightbulb className="size-4" />} title="Lighting"
                 desc="Continuous street lighting along 92% of the route." />
@@ -123,6 +182,7 @@ export const Route = createFileRoute("/routes")({
               <Insight icon={<Clock className="size-4" />} title="Time decay"
                 desc="No incidents reported in the last 96 hours." />
             </ul>
+            </div>
 
             <button className="mt-6 w-full h-12 rounded-2xl bg-primary text-primary-foreground font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.01] transition-transform">
               Start navigation <ArrowRight className="size-4" />
