@@ -4,7 +4,7 @@ import { Hero } from "@/components/safety/Hero";
 import { Card, CardHeader } from "@/components/safety/Card";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Clock, ShieldCheck, Lightbulb, Users, ArrowRight, MapPin, Flag, CircleDot } from "lucide-react";
+import { Clock, ShieldCheck, Lightbulb, Users, ArrowRight, Flag, CircleDot } from "lucide-react";
 import { AreaAutocomplete } from "@/components/safety/AreaAutocomplete";
 import { VoiceActions } from "@/components/safety/VoiceActions";
 import { RouteCompass } from "@/components/safety/Illustrations";
