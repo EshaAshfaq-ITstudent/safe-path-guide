@@ -1,8 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AppShell } from "@/components/safety/AppShell";
 import { Hero } from "@/components/safety/Hero";
 import { Card, CardHeader } from "@/components/safety/Card";
 import { KpiTile } from "@/components/safety/KpiTile";
+import { VoiceActions } from "@/components/safety/VoiceActions";
+import { AreaTimeline } from "@/components/safety/AreaTimeline";
+import { ShieldGuard } from "@/components/safety/Illustrations";
 import {
   KPI,
   riskDistribution,
@@ -34,6 +37,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Overview() {
+  const navigate = useNavigate();
   return (
     <>
       <Hero
@@ -55,8 +59,16 @@ function Overview() {
           <KpiTile label="High-risk share" value="52.8%" hint="Of all records" tone="high" delay={0.15} />
         </div>
 
+        {/* Voice-friendly quick actions */}
+        <VoiceActions
+          onAction={(k) =>
+            navigate({ to: k === "route" ? "/routes" : k === "report" ? "/community" : "/map" })
+          }
+        />
+
         {/* Action band */}
         <div className="glass-card rounded-3xl p-6 lg:p-7 flex flex-col lg:flex-row items-stretch lg:items-center gap-4 lg:gap-6">
+          <ShieldGuard className="hidden lg:block size-20 shrink-0" />
           <div className="flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">Take action</p>
             <h3 className="font-display font-semibold text-xl mt-1">Going somewhere right now?</h3>
@@ -77,6 +89,12 @@ function Overview() {
             </Link>
           </div>
         </div>
+
+        {/* Area safety timeline */}
+        <Card>
+          <CardHeader title="Area safety timeline" subtitle="How the same place changes through the day" />
+          <AreaTimeline />
+        </Card>
 
         {/* Charts row 1 */}
         <div className="grid lg:grid-cols-2 gap-6">

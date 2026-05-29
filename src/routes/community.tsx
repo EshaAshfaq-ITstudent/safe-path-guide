@@ -5,7 +5,10 @@ import { Card, CardHeader } from "@/components/safety/Card";
 import { communityReports } from "@/lib/mock-data";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Megaphone, MapPin } from "lucide-react";
+import { Megaphone } from "lucide-react";
+import { AreaAutocomplete } from "@/components/safety/AreaAutocomplete";
+import { AreaTimeline } from "@/components/safety/AreaTimeline";
+import { CommunityHands } from "@/components/safety/Illustrations";
 
 export const Route = createFileRoute("/community")({
   component: () => (
@@ -17,7 +20,11 @@ export const Route = createFileRoute("/community")({
       />
       <section className="px-6 lg:px-12 -mt-16 relative z-10 grid lg:grid-cols-5 gap-6">
         <Card className="lg:col-span-2">
-          <CardHeader title="Report an area" subtitle="Anonymous · adds to the live model" />
+          <CardHeader
+            title="Report an area"
+            subtitle="Anonymous · adds to the live model"
+            right={<CommunityHands className="size-12 -mt-2 -mr-2" />}
+          />
           <ReportForm />
         </Card>
         <Card className="lg:col-span-3">
@@ -49,6 +56,9 @@ export const Route = createFileRoute("/community")({
             ))}
           </ul>
         </Card>
+        <Card className="lg:col-span-5">
+          <AreaTimeline />
+        </Card>
       </section>
     </AppShell>
   ),
@@ -56,6 +66,7 @@ export const Route = createFileRoute("/community")({
 
 function ReportForm() {
   const [sent, setSent] = useState(false);
+  const [area, setArea] = useState("");
   if (sent) {
     return (
       <motion.div
@@ -81,13 +92,7 @@ function ReportForm() {
       onSubmit={(e) => { e.preventDefault(); setSent(true); }}
       className="space-y-3"
     >
-      <label className="block">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Location</span>
-        <div className="mt-1.5 relative">
-          <MapPin className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <input className={`${inputCls} pl-9`} placeholder="e.g. Saddar Market" required />
-        </div>
-      </label>
+      <AreaAutocomplete value={area} onChange={setArea} label="Location" />
       <label className="block">
         <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">How did it feel?</span>
         <div className="mt-1.5 grid grid-cols-3 gap-2">
